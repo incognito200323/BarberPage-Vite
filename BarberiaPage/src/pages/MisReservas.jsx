@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import Text from '../components/atoms/Text';
-import ListaMisReservas from '../components/organisms/ListaMisReservas';
+import ListaMisReservas from '../components/organisms/ListaReservas';
 
 function leerUsuarioLocal() {
 try {
