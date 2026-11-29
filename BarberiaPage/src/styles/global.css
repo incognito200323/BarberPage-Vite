@@ -1,4 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
 *, *::before, *::after {
     font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
 }
@@ -71,7 +72,7 @@ header a:hover {
     width: 100%;
     max-width: 700px;
     height: auto;
-    border-radius: 12px; 
+    border-radius: 12px;
     object-fit: cover;
 }
 
@@ -92,6 +93,8 @@ footer {
     width: 100%;
     margin-top: auto;
 }
+
+/* ===== Galería y Tarjetas de Servicio ===== */
 .galeria-fotos {
     max-width: 1200px;
     width: 90%;
@@ -101,7 +104,7 @@ footer {
 
 .galeria-fotos p {
     font-size: large;
-    margin-bottom: 20px;   
+    margin-bottom: 20px;
 }
 
 .contenedor-galeria {
@@ -112,7 +115,6 @@ footer {
     margin-top: 20px;
 }
 
-/* Tarjeta Base */
 .tarjeta-servicio {
     position: relative;
     width: 250px;
@@ -120,7 +122,7 @@ footer {
     border-radius: 8px;
     overflow: hidden;
     cursor: pointer;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
     transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
     border: 1px solid #eaeaea;
 }
@@ -168,7 +170,6 @@ footer {
     transition: opacity 0.4s ease 0.2s;
 }
 
-/* Hover en tarjeta normal */
 .tarjeta-servicio:not(.expandida):hover .img-servicio {
     transform: scale(1.15);
 }
@@ -179,9 +180,9 @@ footer {
 
 .tarjeta-servicio.expandida {
     width: 100%;
-    max-width: 500px; 
-    min-height: 450px; 
-    height: auto; 
+    max-width: 500px;
+    min-height: 450px;
+    height: auto;
     z-index: 10;
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
     border-color: #111111;
@@ -190,7 +191,7 @@ footer {
 .tarjeta-servicio.expandida .info-servicio {
     opacity: 1;
     justify-content: center;
-    background: rgba(0, 0, 0, 0.85); 
+    background: rgba(0, 0, 0, 0.85);
 }
 
 .tarjeta-servicio.expandida .nombre-corte {
@@ -206,7 +207,8 @@ footer {
     opacity: 1;
 }
 
-.login-cuerpo, 
+/* ===== Login y Formularios ===== */
+.login-cuerpo,
 .reserva-main {
     display: flex;
     justify-content: center;
@@ -227,16 +229,17 @@ footer {
     padding: 20px 0;
 }
 
-.formulario-login, 
+.formulario-login,
 .formulario-seccion {
     background-color: #000000;
+    color: #ffffff;
     padding: 40px 30px;
     border: 1px solid #eaeaea;
     border-radius: 8px;
     width: 100%;
     max-width: 420px;
     text-align: center;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
     box-sizing: border-box;
 }
 
@@ -244,185 +247,14 @@ footer {
     max-width: 500px;
 }
 
-.formulario-login h2, 
+.formulario-login h2,
 .formulario-seccion h2 {
-    color: #fffefe;
+    color: #ffffff;
     font-weight: 600;
     margin-top: 0;
     margin-bottom: 30px;
     font-size: 1.6rem;
     letter-spacing: -0.5px;
-}
-
-.formulario-login img {
-    width: 70px;
-    height: 70px;
-    border-radius: 50%;
-    object-fit: cover;
-    margin-bottom: 20px;
-}
-
-.login-campo, 
-.campo {
-    display: flex;
-    flex-direction: column;
-    text-align: left;
-    margin-bottom: 20px;
-    gap: 0;
-}
-
-.login-campo label, 
-.campo label {
-    font-size: 0.8rem;
-    color: #666666;
-    margin-bottom: 8px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    display: block;
-}
-
-.login-campo input, 
-.campo input {
-    width: 100%;
-    padding: 14px;
-    font-size: 1rem;
-    border: 1px solid #e0e0e0;
-    border-radius: 4px;
-    background-color: #fafafa;
-    color: #111111;
-    transition: all 0.3s ease;
-    box-sizing: border-box;
-}
-
-.login-campo input:focus, 
-.campo input:focus {
-    outline: none;
-    border-color: #111111;
-    background-color: #ffffff;
-}
-
-.btn-login, 
-.btn-confirmar {
-    width: 100%;
-    padding: 15px;
-    background-color: #111111;
-    color: #ffffff;
-    border: 1px solid #111111;
-    font-size: 0.95rem;
-    font-weight: bold;
-    border-radius: 4px;
-    cursor: pointer;
-    transition: background-color 0.3s ease, color 0.3s ease;
-    margin-top: 15px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-}
-
-.btn-login:hover, 
-.btn-confirmar:hover {
-    background-color: #ffffff;
-    color: #111111;
-}
-
-.opciones-login {
-    text-align: right;
-    margin-bottom: 15px;
-}
-
-.contraseña {
-    color: #777777;
-    font-size: 0.8rem;
-    text-decoration: none;
-    transition: color 0.2s ease;
-}
-
-.contraseña:hover {
-    color: #111111;
-    text-decoration: underline;
-}
-
-.registro-login {
-    margin-top: 25px;
-    font-size: 0.9rem;
-    color: #555555;
-    border-top: 1px solid #eaeaea;
-    padding-top: 20px;
-}
-
-.registro-login a {
-    color: #777777;
-    text-decoration: none;
-    font-weight: bold;
-    transition: color 0.2s ease;
-}
-
-.registro-login a:hover {
-    color: #111111;
-    text-decoration: underline;
-}
-
-@media(max-width: 768px) {
-    header {
-        flex-direction: column;
-        height: auto;
-        padding: 15px;
-        gap: 15px;
-    }
-    
-    .nav-header {    
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-
-    .titulo {    
-        font-size: 24px;
-    }
-
-    .cuerpo-main {    
-        flex-direction: column;
-        text-align: center;
-        padding: 0.1rem;
-    }
-
-    .imagen-contenedor {
-        max-width: 100%;
-    }
-
-    .contenedor-galeria {
-        flex-direction: column;
-        align-items: center;
-    }
-
-    /* Tarjeta Normal en Móvil */
-    .tarjeta-servicio {
-        width: 100%;
-        max-width: 300px;
-        height: 300px; 
-    }
-
-    /* Tarjeta Expandida en Móvil */
-    .tarjeta-servicio.expandida {
-        width: 100%;
-        max-width: 100%; 
-        min-height: 400px; 
-        height: auto; 
-        aspect-ratio: auto; 
-    }
-
-    .tarjeta-servicio.expandida .nombre-corte {
-        font-size: 1.6rem;
-    }
-
-    .formulario-seccion,
-    .formulario-login {
-        padding: 30px 20px;
-    }
-
-    /* ===== Corrección de contraste dentro de tarjetas negras ===== */
-.formulario-login,
-.formulario-seccion {
-    color: #ffffff;
 }
 
 .formulario-login p,
@@ -436,11 +268,36 @@ footer {
     color: #ffffff;
 }
 
-.formulario-login label,
-.formulario-seccion label {
-    color: #cccccc;
+.formulario-login img {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 20px;
 }
 
+.login-campo,
+.campo {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    margin-bottom: 20px;
+    gap: 0;
+}
+
+.login-campo label,
+.campo label {
+    font-size: 0.8rem;
+    color: #cccccc;
+    margin-bottom: 8px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: block;
+}
+
+.login-campo input,
+.campo input,
 .campo select,
 .campo textarea {
     width: 100%;
@@ -454,6 +311,8 @@ footer {
     box-sizing: border-box;
 }
 
+.login-campo input:focus,
+.campo input:focus,
 .campo select:focus,
 .campo textarea:focus {
     outline: none;
@@ -461,30 +320,82 @@ footer {
     background-color: #ffffff;
 }
 
-/* Borde visible para botones oscuros sobre fondo negro */
-.formulario-login .btn-login,
-.formulario-seccion .btn-confirmar {
-    border-color: #555555;
+.btn-login,
+.btn-confirmar {
+    width: 100%;
+    padding: 15px;
+    background-color: #111111;
+    color: #ffffff;
+    border: 1px solid #555555;
+    font-size: 0.95rem;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+    margin-top: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
 }
 
-.formulario-login .btn-login:hover,
-.formulario-seccion .btn-confirmar:hover {
+.btn-login:hover,
+.btn-confirmar:hover {
+    background-color: #ffffff;
+    color: #111111;
     border-color: #ffffff;
 }
 
+.opciones-login {
+    text-align: right;
+    margin-bottom: 15px;
+}
+
+.contraseña {
+    color: #aaaaaa;
+    font-size: 0.8rem;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.contraseña:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+.registro-login {
+    margin-top: 25px;
+    font-size: 0.9rem;
+    color: #aaaaaa;
+    border-top: 1px solid #333333;
+    padding-top: 20px;
+}
+
+.registro-login a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.2s ease;
+}
+
+.registro-login a:hover {
+    color: darkgoldenrod;
+    text-decoration: underline;
+}
+
 /* ===== Layout Admin y Mis Reservas ===== */
-.admin-main {
+.reserva-main.admin-main {
+    display: flex;
     flex-direction: column;
-    gap: 40px;
+    align-items: center;
+    gap: 32px;
 }
 
 .formulario-seccion.seccion-ancha {
-    max-width: 1000px;
+    max-width: 1050px;
     text-align: left;
 }
 
 .formulario-seccion.seccion-mediana {
-    max-width: 850px;
+    max-width: 720px;
     text-align: left;
 }
 
@@ -509,7 +420,7 @@ footer {
     margin-top: 0;
 }
 
-/* ===== Encabezado y tabla de Gestión de Reservas ===== */
+/* ===== Tabla de Gestión de Reservas ===== */
 .admin-header-seccion {
     display: flex;
     justify-content: space-between;
@@ -558,7 +469,7 @@ footer {
 }
 
 .td-comentarios {
-    max-width: 220px;
+    max-width: 240px;
     word-break: break-word;
 }
 
@@ -570,7 +481,7 @@ footer {
 
 /* ===== Botones de acción en tablas y precios ===== */
 .btn-tabla {
-    padding: 7px 12px;
+    padding: 8px 14px;
     font-size: 0.8rem;
     font-weight: 600;
     text-transform: uppercase;
@@ -580,6 +491,7 @@ footer {
     background-color: #111111;
     color: #ffffff;
     border: 1px solid #555555;
+    margin-top: 0;
     transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 }
 
@@ -602,7 +514,7 @@ footer {
 
 .btn-tabla-cancelar {
     border-color: darkgoldenrod;
-    color: darkgoldenrod;
+    color: #f5b942;
 }
 
 .btn-tabla-cancelar:hover {
@@ -613,7 +525,7 @@ footer {
 
 .btn-tabla-eliminar {
     border-color: #ef4444;
-    color: #ef4444;
+    color: #ff6b6b;
 }
 
 .btn-tabla-eliminar:hover {
@@ -629,7 +541,7 @@ footer {
 }
 
 .estado-pendiente {
-    color: darkgoldenrod;
+    color: #f5b942;
 }
 
 .estado-confirmada {
@@ -637,7 +549,7 @@ footer {
 }
 
 .estado-cancelada {
-    color: #ef4444;
+    color: #ff6b6b;
 }
 
 /* ===== Panel Admin - Servicios y Precios ===== */
@@ -655,14 +567,23 @@ footer {
 
 .precio-controles {
     display: flex;
+    flex-direction: row;
     gap: 10px;
     align-items: center;
-    flex-wrap: wrap;
 }
 
-.input-precio {
+.precio-controles .input-precio {
     flex: 1;
-    min-width: 140px;
+    width: auto;
+    min-width: 120px;
+    margin-top: 0;
+}
+
+.precio-controles .btn-confirmar.btn-auto,
+.precio-controles .btn-tabla {
+    margin-top: 0;
+    padding: 12px 16px;
+    white-space: nowrap;
 }
 
 /* ===== Vista Mis Reservas ===== */
@@ -689,8 +610,62 @@ footer {
     color: #eaeaea;
 }
 
-/* ===== Responsive Admin y Mis Reservas ===== */
+/* ===== Responsive ===== */
 @media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        height: auto;
+        padding: 15px;
+        gap: 15px;
+    }
+
+    .nav-header {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .titulo {
+        font-size: 24px;
+    }
+
+    .cuerpo-main {
+        flex-direction: column;
+        text-align: center;
+        padding: 0.1rem;
+    }
+
+    .imagen-contenedor {
+        max-width: 100%;
+    }
+
+    .contenedor-galeria {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .tarjeta-servicio {
+        width: 100%;
+        max-width: 300px;
+        height: 300px;
+    }
+
+    .tarjeta-servicio.expandida {
+        width: 100%;
+        max-width: 100%;
+        min-height: 400px;
+        height: auto;
+        aspect-ratio: auto;
+    }
+
+    .tarjeta-servicio.expandida .nombre-corte {
+        font-size: 1.6rem;
+    }
+
+    .formulario-seccion,
+    .formulario-login {
+        padding: 30px 20px;
+    }
+
     .admin-header-seccion {
         flex-direction: column;
         align-items: flex-start;
@@ -710,9 +685,12 @@ footer {
         align-items: stretch;
     }
 
+    .precio-controles .input-precio {
+        width: 100%;
+    }
+
     .precio-controles .btn-auto,
     .precio-controles .btn-tabla {
         width: 100%;
     }
-}
 }
