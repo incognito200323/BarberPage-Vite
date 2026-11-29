@@ -7,6 +7,7 @@ import Reserva from './pages/Reserva';
 import Login from './pages/Login';
 import Registro from './pages/Registro';
 import Admin from './pages/Admin';
+import MisReservas from './pages/MisReservas';
 
 function obtenerUsuarioGuardado() {
   try {
