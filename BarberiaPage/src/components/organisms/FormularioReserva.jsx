@@ -1,9 +1,8 @@
 import { useState, useEffect } from 'react';
 
 const API_URL =
-  import.meta.env.VITE_API_URL || 'https://barberpage-8.onrender.com/api/v1';
+  import.meta.env.VITE_API_URL || 'https://backend-barberpage.onrender.com/api/v1';
 
-// Cambia este ID por el ID de un usuario válido en tu tabla "usuarios" (o pásalo por props/sesión)
 const DEFAULT_USUARIO_ID = 1;
 
 export default function FormularioReserva({ usuarioId = DEFAULT_USUARIO_ID }) {
@@ -90,7 +89,6 @@ export default function FormularioReserva({ usuarioId = DEFAULT_USUARIO_ID }) {
       usuario: {
         id: Number(usuarioId),
       },
-      // Si tu backend espera los servicios como detallesReserva al guardar:
       detallesReserva: [
         {
           servicio: {
