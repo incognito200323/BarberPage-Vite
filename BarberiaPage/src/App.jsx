@@ -54,7 +54,8 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/reserva" element={<Reserva usuarioActivo={usuarioActivo} />} />
-        <Route path="/admin" element={<Admin />} />
+        <Route path="/mis-reservas" element={<MisReservas usuarioActivo={usuarioActivo} />} />
+        <Route path="/admin" element={<Admin esAdmin={esAdmin} />} />
         <Route
           path="/login"
           element={

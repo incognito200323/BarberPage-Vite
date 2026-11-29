@@ -11,9 +11,14 @@ export default function Header({ esAdmin, sesionIniciada, onLogout }) {
             <Link to="/admin" className="btn-header">Panel Admin</Link>
           </div>
         ) : (
-          <div>
-            <Link to="/reserva" className="btn-header">Reserva Tu hora</Link>
-          </div>
+          <>
+            <div>
+              <Link to="/reserva" className="btn-header">Reserva Tu hora</Link>
+            </div>
+            {sesionIniciada && (
+              <Link to="/mis-reservas">Mis Reservas</Link>
+            )}
+          </>
         )}
         {sesionIniciada || esAdmin ? (
           <a href="#" onClick={(e) => { e.preventDefault(); onLogout(); }}>
@@ -22,7 +27,6 @@ export default function Header({ esAdmin, sesionIniciada, onLogout }) {
         ) : (
           <Link to="/login">Inicio de sesión</Link>
         )}
-        
       </nav>
     </header>
   );

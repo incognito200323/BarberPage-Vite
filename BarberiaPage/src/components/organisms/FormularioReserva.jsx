@@ -23,6 +23,7 @@ export default function FormularioReserva({ usuarioActivo }) {
   const [fecha, setFecha] = useState('');
   const [hora, setHora] = useState('');
   const [comentarios, setComentarios] = useState('');
+  const fechaMinima = new Date().toLocaleDateString('en-CA'); // Formato YYYY-MM-DD local
 
   const [servicios, setServicios] = useState([]);
   const [cargandoServicios, setCargandoServicios] = useState(true);
@@ -244,13 +245,14 @@ export default function FormularioReserva({ usuarioActivo }) {
         <div className="campo">
           <label htmlFor="fecha">FECHA DE RESERVA</label>
           <input
-            type="date"
-            id="fecha"
-            name="fecha"
-            value={fecha}
-            onChange={(e) => setFecha(e.target.value)}
-            required
-          />
+          type="date"
+          id="fecha"
+          name="fecha"
+          min={fechaMinima}
+          value={fecha}
+          onChange={(e) => setFecha(e.target.value)}
+          required
+        />
         </div>
 
         <div className="campo">
