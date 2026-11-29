@@ -1,55 +1,80 @@
 import { useState } from 'react';
 import { Routes, Route, useNavigate } from 'react-router-dom';
-import Header  from './components/organisms/Header';
+import Header from './components/organisms/Header';
 import Footer from './components/organisms/Footer';
-import Home  from './pages/Home';
+import Home from './pages/Home';
 import Reserva from './pages/Reserva';
 import Login from './pages/Login';
-import Registro  from './pages/Registro';
+import Registro from './pages/Registro';
 import Admin from './pages/Admin';
 
+function obtenerUsuarioGuardado() {
+  try {
+    const guardado = localStorage.getItem('usuarioActivo');
+    return guardado ? JSON.parse(guardado) : null;
+  } catch {
+    return null;
+  }
+}
+
 function App() {
-  const [esAdmin, setEsAdmin] = useState(false);
-  const [sesionIniciada, setSesionIniciada] = useState(false);
+  const [usuarioActivo, setUsuarioActivo] = useState(obtenerUsuarioGuardado);
+  const [esAdmin, setEsAdmin] = useState(
+    () => obtenerUsuarioGuardado()?.rolNombre?.toUpperCase() === 'ADMIN'
+  );
+  const [sesionIniciada, setSesionIniciada] = useState(() => Boolean(obtenerUsuarioGuardado()));
   const navigate = useNavigate();
-  
-// Función para cerrar sesión y restaurar los estados por defecto
+
+  const handleAutenticacion = (usuarioData, adminManual = false) => {
+    if (usuarioData) {
+      localStorage.setItem('usuarioActivo', JSON.stringify(usuarioData));
+      setUsuarioActivo(usuarioData);
+    }
+    const esRolAdmin = adminManual || usuarioData?.rolNombre?.toUpperCase() === 'ADMIN';
+    setEsAdmin(esRolAdmin);
+    setSesionIniciada(true);
+  };
+
   const handleLogout = () => {
+    localStorage.removeItem('usuarioActivo');
+    setUsuarioActivo(null);
     setEsAdmin(false);
     setSesionIniciada(false);
-    alert("Has cerrado sesión correctamente.");
-    navigate("/");
+    alert('Has cerrado sesión correctamente.');
+    navigate('/');
   };
 
   return (
     <>
-      <Header 
-        esAdmin={esAdmin} 
-        sesionIniciada={sesionIniciada || esAdmin} 
-        onLogout={handleLogout} 
-      /> 
+      <Header
+        esAdmin={esAdmin}
+        sesionIniciada={sesionIniciada || esAdmin}
+        onLogout={handleLogout}
+      />
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/reserva" element={<Reserva />} />
+        <Route path="/reserva" element={<Reserva usuarioActivo={usuarioActivo} />} />
         <Route path="/admin" element={<Admin />} />
-        <Route 
-          path="/login" 
+        <Route
+          path="/login"
           element={
-            <Login 
-              setEsAdmin={setEsAdmin} 
-              setSesionIniciada={setSesionIniciada} 
+            <Login
+              setEsAdmin={setEsAdmin}
+              setSesionIniciada={setSesionIniciada}
+              onAuthSuccess={handleAutenticacion}
             />
-          } 
+          }
         />
-        <Route 
-          path="/registro" 
+        <Route
+          path="/registro"
           element={
-            <Registro 
-              setSesionIniciada={setSesionIniciada} 
+            <Registro
+              setSesionIniciada={setSesionIniciada}
+              onAuthSuccess={handleAutenticacion}
             />
-          } 
+          }
         />
-      </Routes>  
+      </Routes>
       <Footer />
     </>
   );

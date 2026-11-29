@@ -1,22 +1,40 @@
 import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 
 const API_URL =
   import.meta.env.VITE_API_URL || 'https://backend-barberpage.onrender.com/api/v1';
 
-const DEFAULT_USUARIO_ID = 1;
+function leerUsuarioLocal() {
+  try {
+    const guardado = localStorage.getItem('usuarioActivo');
+    return guardado ? JSON.parse(guardado) : null;
+  } catch {
+    return null;
+  }
+}
 
-export default function FormularioReserva({ usuarioId = DEFAULT_USUARIO_ID }) {
-  const [nombre, setNombre] = useState("");
-  const [email, setEmail] = useState("");
-  const [telefono, setTelefono] = useState("");
-  const [servicioId, setServicioId] = useState("");
-  const [fecha, setFecha] = useState("");
-  const [hora, setHora] = useState("");
-  const [comentarios, setComentarios] = useState("");
+export default function FormularioReserva({ usuarioActivo }) {
+  const usuarioActual = usuarioActivo || leerUsuarioLocal();
+
+  const [nombre, setNombre] = useState(usuarioActual?.nombreCompleto || '');
+  const [email, setEmail] = useState(usuarioActual?.email || '');
+  const [telefono, setTelefono] = useState(usuarioActual?.telefono || '');
+  const [servicioId, setServicioId] = useState('');
+  const [fecha, setFecha] = useState('');
+  const [hora, setHora] = useState('');
+  const [comentarios, setComentarios] = useState('');
 
   const [servicios, setServicios] = useState([]);
   const [cargandoServicios, setCargandoServicios] = useState(true);
   const [enviando, setEnviando] = useState(false);
+
+  useEffect(() => {
+    if (usuarioActual) {
+      setNombre((prev) => prev || usuarioActual.nombreCompleto || '');
+      setEmail((prev) => prev || usuarioActual.email || '');
+      setTelefono((prev) => prev || usuarioActual.telefono || '');
+    }
+  }, [usuarioActual]);
 
   useEffect(() => {
     const obtenerServicios = async () => {
@@ -34,7 +52,7 @@ export default function FormularioReserva({ usuarioId = DEFAULT_USUARIO_ID }) {
 
         setServicios(lista);
       } catch (error) {
-        console.error("Error cargando servicios desde el backend:", error);
+        console.error('Error cargando servicios desde el backend:', error);
       } finally {
         setCargandoServicios(false);
       }
@@ -43,34 +61,57 @@ export default function FormularioReserva({ usuarioId = DEFAULT_USUARIO_ID }) {
     obtenerServicios();
   }, []);
 
+  if (!usuarioActual?.id) {
+    return (
+      <section className="formulario-seccion">
+        <h2>Reserva de horas</h2>
+        <p style={{ textAlign: 'center', marginBottom: '20px' }}>
+          Para reservar una hora necesitas tener una cuenta e iniciar sesión.
+        </p>
+        <div style={{ display: 'flex', gap: '12px', justifyContent: 'center' }}>
+          <Link to="/login" className="btn-confirmar" style={{ textDecoration: 'none' }}>
+            INICIAR SESIÓN
+          </Link>
+          <Link to="/registro" className="btn-confirmar" style={{ textDecoration: 'none' }}>
+            CREAR CUENTA
+          </Link>
+        </div>
+      </section>
+    );
+  }
+
   const handleSubmit = async (e) => {
     e.preventDefault();
 
     if (nombre.trim().length < 3) {
-      alert("Por favor, ingresa un nombre válido para la reserva (mínimo 3 caracteres).");
+      alert('Por favor, ingresa un nombre válido para la reserva (mínimo 3 caracteres).');
       return;
     }
 
     const regexCorreo = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
     if (!regexCorreo.test(email.trim())) {
-      alert("Ingresa un correo electrónico válido (ejemplo: cliente@correo.com).");
+      alert('Ingresa un correo electrónico válido (ejemplo: cliente@correo.com).');
       return;
     }
 
     const soloNumeros = telefono.replace(/\D/g, '');
     if (soloNumeros.length < 8) {
-      alert("Ingresa un número de teléfono válido (mínimo 8 dígitos).");
+      alert('Ingresa un número de teléfono válido (mínimo 8 dígitos).');
       return;
     }
 
     if (!servicioId) {
-      alert("Por favor, selecciona un servicio.");
+      alert('Por favor, selecciona un servicio.');
       return;
     }
     if (!fecha || !hora) {
-      alert("Por favor, selecciona la fecha y la hora para tu reserva.");
+      alert('Por favor, selecciona la fecha y la hora para tu reserva.');
       return;
     }
+
+    const servicioSeleccionado = servicios.find(
+      (item) => String(item.id) === String(servicioId)
+    );
 
     const horaFormateada = hora.length === 5 ? `${hora}:00` : hora;
     const comentarioConContacto = [
@@ -78,19 +119,20 @@ export default function FormularioReserva({ usuarioId = DEFAULT_USUARIO_ID }) {
       `Cliente: ${nombre.trim()} | Tel: ${telefono.trim()} | Email: ${email.trim()}`,
     ]
       .filter(Boolean)
-      .join(" | ")
+      .join(' | ')
       .slice(0, 500);
 
     const payloadReserva = {
       fechaReserva: fecha,
       horaReserva: horaFormateada,
-      estado: "PENDIENTE",
+      estado: 'PENDIENTE',
       comentarios: comentarioConContacto,
       usuario: {
-        id: Number(usuarioId),
+        id: Number(usuarioActual.id),
       },
       detallesReserva: [
         {
+          precioUnitario: Number(servicioSeleccionado?.precio ?? 0),
           servicio: {
             id: Number(servicioId),
           },
@@ -101,9 +143,9 @@ export default function FormularioReserva({ usuarioId = DEFAULT_USUARIO_ID }) {
     try {
       setEnviando(true);
       const respuesta = await fetch(`${API_URL}/reservas`, {
-        method: "POST",
+        method: 'POST',
         headers: {
-          "Content-Type": "application/json",
+          'Content-Type': 'application/json',
         },
         body: JSON.stringify(payloadReserva),
       });
@@ -117,18 +159,13 @@ export default function FormularioReserva({ usuarioId = DEFAULT_USUARIO_ID }) {
         `¡Reserva confirmada con éxito a nombre de ${nombre} para el ${fecha} a las ${hora}!`
       );
 
-      setNombre("");
-      setEmail("");
-      setTelefono("");
-      setServicioId("");
-      setFecha("");
-      setHora("");
-      setComentarios("");
+      setServicioId('');
+      setFecha('');
+      setHora('');
+      setComentarios('');
     } catch (error) {
-      console.error("Error al enviar reserva:", error);
-      alert(
-        "No se pudo guardar la reserva en el servidor. Revisa los datos o la consola."
-      );
+      console.error('Error al enviar reserva:', error);
+      alert(`No se pudo guardar la reserva: ${error.message}`);
     } finally {
       setEnviando(false);
     }
@@ -188,16 +225,16 @@ export default function FormularioReserva({ usuarioId = DEFAULT_USUARIO_ID }) {
           >
             <option value="" disabled>
               {cargandoServicios
-                ? "Cargando servicios..."
-                : "Selecciona un servicio"}
+                ? 'Cargando servicios...'
+                : 'Selecciona un servicio'}
             </option>
             {servicios.map((item) => {
               const nombreMostrar =
-                item.nombreServicio || item.nombreServicios || "Servicio";
+                item.nombreServicio || item.nombreServicios || 'Servicio';
               return (
                 <option key={item.id} value={item.id}>
                   {nombreMostrar}
-                  {item.precio ? ` - $${item.precio}` : ""}
+                  {item.precio ? ` - $${item.precio}` : ''}
                 </option>
               );
             })}
@@ -241,7 +278,7 @@ export default function FormularioReserva({ usuarioId = DEFAULT_USUARIO_ID }) {
         </div>
 
         <button type="submit" className="btn-confirmar" disabled={enviando}>
-          {enviando ? "ENVIANDO RESERVA..." : "CONFIRMAR RESERVA"}
+          {enviando ? 'ENVIANDO RESERVA...' : 'CONFIRMAR RESERVA'}
         </button>
       </form>
     </section>
