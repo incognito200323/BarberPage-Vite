@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import Text from '../atoms/Text';
 
 const API_URL =
 import.meta.env.VITE_API_URL || 'https://backend-barberpage.onrender.com/api/v1';
@@ -20,12 +21,12 @@ const cargarReservas = async () => {
         throw new Error(`Error HTTP ${respuesta.status}`);
     }
     const data = await respuesta.json();
-const lista = Array.isArray(data)
+    const lista = Array.isArray(data)
         ? data
         : data?._embedded?.reservaDTOList || [];
     setReservas(lista);
     } catch (error) {
-console.error('Error cargando reservas:', error);
+    console.error('Error cargando reservas:', error);
     } finally {
     setCargando(false);
     }
@@ -84,47 +85,54 @@ const eliminarReserva = async (id) => {
 };
 
 return (
-    <section className="formulario-seccion" style={{ width: '100%', maxWidth: '1000px' }}>
-    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-        <h2>Gestión de Reservas</h2>
-        <button type="button" className="btn-confirmar" onClick={cargarReservas} style={{ width: 'auto', padding: '8px 16px' }}>
+    <section className="formulario-seccion seccion-ancha">
+    <div className="admin-header-seccion">
+        <Text variant="h2">Gestión de Reservas</Text>
+        <button
+        type="button"
+        className="btn-confirmar btn-auto"
+        onClick={cargarReservas}
+        >
         Actualizar
         </button>
     </div>
 
     {cargando ? (
-        <p>Cargando reservas...</p>
+        <Text>Cargando reservas...</Text>
     ) : reservas.length === 0 ? (
-        <p>No hay reservas registradas todavía.</p>
+        <Text>No hay reservas registradas todavía.</Text>
     ) : (
-        <div style={{ overflowX: 'auto' }}>
-        <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
+        <div className="tabla-contenedor">
+        <table className="tabla-reservas">
             <thead>
-            <tr style={{ borderBottom: '1px solid #444' }}>
-                <th style={{ padding: '10px' }}>Fecha</th>
-                <th style={{ padding: '10px' }}>Hora</th>
-                <th style={{ padding: '10px' }}>Cliente</th>
-                <th style={{ padding: '10px' }}>Servicio</th>
-                <th style={{ padding: '10px' }}>Estado</th>
-                <th style={{ padding: '10px' }}>Comentarios</th>
-                <th style={{ padding: '10px' }}>Acciones</th>
+            <tr>
+                <th>Fecha</th>
+                <th>Hora</th>
+                <th>Cliente</th>
+                <th>Servicio</th>
+                <th>Estado</th>
+                <th>Comentarios</th>
+                <th>Acciones</th>
             </tr>
             </thead>
             <tbody>
             {reservas.map((r) => (
-                <tr key={r.id} style={{ borderBottom: '1px solid #333' }}>
-                <td style={{ padding: '10px' }}>{r.fechaReserva}</td>
-                <td style={{ padding: '10px' }}>{String(r.horaReserva || '').slice(0, 5)}</td>
-                <td style={{ padding: '10px' }}>{r.usuarioNombre || 'Sin nombre'}</td>
-                <td style={{ padding: '10px' }}>
+                <tr key={r.id}>
+                <td>{r.fechaReserva}</td>
+                <td>{String(r.horaReserva || '').slice(0, 5)}</td>
+                <td>{r.usuarioNombre || 'Sin nombre'}</td>
+                <td>
                     {r.servicios?.length ? r.servicios.join(', ') : 'Sin servicio'}
                 </td>
-                <td style={{ padding: '10px', fontWeight: 'bold' }}>{r.estado}</td>
-                <td style={{ padding: '10px', maxWidth: '220px' }}>{r.comentarios || '-'}</td>
-                <td style={{ padding: '10px', display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+                <td className={`estado-reserva estado-${(r.estado || '').toLowerCase()}`}>
+                    {r.estado}
+                </td>
+                <td className="td-comentarios">{r.comentarios || '-'}</td>
+                <td className="td-acciones">
                     {r.estado !== 'CONFIRMADA' && (
                     <button
                         type="button"
+                        className="btn-tabla btn-tabla-confirmar"
                         disabled={procesandoId === r.id}
                         onClick={() => cambiarEstado(r.id, 'CONFIRMADA')}
                     >
@@ -134,6 +142,7 @@ return (
                     {r.estado !== 'CANCELADA' && (
                     <button
                         type="button"
+                        className="btn-tabla btn-tabla-cancelar"
                         disabled={procesandoId === r.id}
                         onClick={() => cambiarEstado(r.id, 'CANCELADA')}
                     >
@@ -142,6 +151,7 @@ return (
                     )}
                     <button
                     type="button"
+                    className="btn-tabla btn-tabla-eliminar"
                     disabled={procesandoId === r.id}
                     onClick={() => eliminarReserva(r.id)}
                     >

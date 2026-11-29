@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import Text from '../atoms/Text';
 
 const API_URL =
   import.meta.env.VITE_API_URL || 'https://backend-barberpage.onrender.com/api/v1';
@@ -68,7 +69,9 @@ export default function AdminPrecios({ recargarKey = 0 }) {
       }
 
       setServicios((prev) =>
-        prev.map((s) => (s.id === servicio.id ? { ...s, precio: Math.round(nuevoPrecio) } : s))
+        prev.map((s) =>
+          s.id === servicio.id ? { ...s, precio: Math.round(nuevoPrecio) } : s
+        )
       );
       alert(`Precio de "${servicio.nombreServicio}" actualizado a $${nuevoPrecio}.`);
     } catch (error) {
@@ -103,33 +106,26 @@ export default function AdminPrecios({ recargarKey = 0 }) {
   };
 
   return (
-    <section className="formulario-seccion" style={{ width: '100%', maxWidth: '850px' }}>
-      <h2>Panel Admin - Servicios y Precios</h2>
+    <section className="formulario-seccion seccion-mediana">
+      <Text variant="h2">Panel Admin - Servicios y Precios</Text>
 
       {cargando ? (
-        <p>Cargando servicios...</p>
+        <Text>Cargando servicios...</Text>
       ) : servicios.length === 0 ? (
-        <p>No hay servicios registrados en la base de datos.</p>
+        <Text>No hay servicios registrados en la base de datos.</Text>
       ) : (
-        <div className="form-reserva" style={{ gap: '16px' }}>
+        <div className="form-reserva lista-precios">
           {servicios.map((servicio) => (
-            <div
-              key={servicio.id}
-              className="campo"
-              style={{
-                borderBottom: '1px solid #333',
-                paddingBottom: '14px',
-              }}
-            >
+            <div key={servicio.id} className="campo precio-item">
               <label htmlFor={`precio-${servicio.id}`}>
                 {servicio.nombreServicio} ({servicio.categoria}) — ($)
               </label>
-              <div style={{ display: 'flex', gap: '10px', alignItems: 'center', flexWrap: 'wrap' }}>
+              <div className="precio-controles">
                 <input
                   type="number"
                   id={`precio-${servicio.id}`}
+                  className="input-precio"
                   min="0"
-                  style={{ flex: '1', minWidth: '140px' }}
                   value={preciosEditados[servicio.id] ?? ''}
                   onChange={(e) =>
                     setPreciosEditados((prev) => ({
@@ -140,8 +136,7 @@ export default function AdminPrecios({ recargarKey = 0 }) {
                 />
                 <button
                   type="button"
-                  className="btn-confirmar"
-                  style={{ width: 'auto', padding: '8px 14px' }}
+                  className="btn-confirmar btn-auto"
                   disabled={procesandoId === servicio.id}
                   onClick={() => guardarPrecio(servicio)}
                 >
@@ -149,7 +144,7 @@ export default function AdminPrecios({ recargarKey = 0 }) {
                 </button>
                 <button
                   type="button"
-                  style={{ padding: '8px 14px' }}
+                  className="btn-tabla btn-tabla-eliminar"
                   disabled={procesandoId === servicio.id}
                   onClick={() => eliminarServicio(servicio)}
                 >

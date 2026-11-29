@@ -418,4 +418,301 @@ footer {
     .formulario-login {
         padding: 30px 20px;
     }
+
+    /* ===== Corrección de contraste dentro de tarjetas negras ===== */
+.formulario-login,
+.formulario-seccion {
+    color: #ffffff;
+}
+
+.formulario-login p,
+.formulario-seccion p,
+.formulario-seccion td,
+.formulario-seccion th {
+    color: #eaeaea;
+}
+
+.formulario-seccion strong {
+    color: #ffffff;
+}
+
+.formulario-login label,
+.formulario-seccion label {
+    color: #cccccc;
+}
+
+.campo select,
+.campo textarea {
+    width: 100%;
+    padding: 14px;
+    font-size: 1rem;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    background-color: #fafafa;
+    color: #111111;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+.campo select:focus,
+.campo textarea:focus {
+    outline: none;
+    border-color: darkgoldenrod;
+    background-color: #ffffff;
+}
+
+/* Borde visible para botones oscuros sobre fondo negro */
+.formulario-login .btn-login,
+.formulario-seccion .btn-confirmar {
+    border-color: #555555;
+}
+
+.formulario-login .btn-login:hover,
+.formulario-seccion .btn-confirmar:hover {
+    border-color: #ffffff;
+}
+
+/* ===== Layout Admin y Mis Reservas ===== */
+.admin-main {
+    flex-direction: column;
+    gap: 40px;
+}
+
+.formulario-seccion.seccion-ancha {
+    max-width: 1000px;
+    text-align: left;
+}
+
+.formulario-seccion.seccion-mediana {
+    max-width: 850px;
+    text-align: left;
+}
+
+.seccion-centrada {
+    text-align: center;
+}
+
+.mensaje-espaciado {
+    margin-bottom: 20px;
+}
+
+.btn-enlace {
+    display: inline-block;
+    text-decoration: none;
+    width: auto;
+    padding: 12px 24px;
+}
+
+.btn-auto {
+    width: auto;
+    padding: 10px 18px;
+    margin-top: 0;
+}
+
+/* ===== Encabezado y tabla de Gestión de Reservas ===== */
+.admin-header-seccion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+}
+
+.admin-header-seccion h2 {
+    margin-bottom: 0;
+}
+
+.tabla-contenedor {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.tabla-reservas {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.92rem;
+}
+
+.tabla-reservas thead tr {
+    border-bottom: 1px solid darkgoldenrod;
+}
+
+.tabla-reservas th {
+    color: darkgoldenrod;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
+    padding: 12px 10px;
+}
+
+.tabla-reservas tbody tr {
+    border-bottom: 1px solid #262626;
+}
+
+.tabla-reservas td {
+    padding: 12px 10px;
+    vertical-align: middle;
+}
+
+.td-comentarios {
+    max-width: 220px;
+    word-break: break-word;
+}
+
+.td-acciones {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* ===== Botones de acción en tablas y precios ===== */
+.btn-tabla {
+    padding: 7px 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-radius: 4px;
+    cursor: pointer;
+    background-color: #111111;
+    color: #ffffff;
+    border: 1px solid #555555;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.btn-tabla:hover {
+    background-color: #ffffff;
+    color: #111111;
+    border-color: #ffffff;
+}
+
+.btn-tabla-confirmar {
+    border-color: #22c55e;
+    color: #22c55e;
+}
+
+.btn-tabla-confirmar:hover {
+    background-color: #22c55e;
+    color: #000000;
+    border-color: #22c55e;
+}
+
+.btn-tabla-cancelar {
+    border-color: darkgoldenrod;
+    color: darkgoldenrod;
+}
+
+.btn-tabla-cancelar:hover {
+    background-color: darkgoldenrod;
+    color: #000000;
+    border-color: darkgoldenrod;
+}
+
+.btn-tabla-eliminar {
+    border-color: #ef4444;
+    color: #ef4444;
+}
+
+.btn-tabla-eliminar:hover {
+    background-color: #ef4444;
+    color: #ffffff;
+    border-color: #ef4444;
+}
+
+/* ===== Estados de reserva ===== */
+.estado-reserva {
+    font-weight: 700;
+    letter-spacing: 0.4px;
+}
+
+.estado-pendiente {
+    color: darkgoldenrod;
+}
+
+.estado-confirmada {
+    color: #22c55e;
+}
+
+.estado-cancelada {
+    color: #ef4444;
+}
+
+/* ===== Panel Admin - Servicios y Precios ===== */
+.lista-precios {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.precio-item {
+    border-bottom: 1px solid #262626;
+    padding-bottom: 16px;
+    margin-bottom: 0;
+}
+
+.precio-controles {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.input-precio {
+    flex: 1;
+    min-width: 140px;
+}
+
+/* ===== Vista Mis Reservas ===== */
+.lista-reservas-cliente {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.tarjeta-reserva {
+    background-color: #111111;
+    border: 1px solid #333333;
+    border-radius: 6px;
+    padding: 18px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.tarjeta-reserva-info p {
+    margin: 6px 0;
+    color: #eaeaea;
+}
+
+/* ===== Responsive Admin y Mis Reservas ===== */
+@media (max-width: 768px) {
+    .admin-header-seccion {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .tarjeta-reserva {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .tarjeta-reserva .btn-auto {
+        width: 100%;
+    }
+
+    .precio-controles {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .precio-controles .btn-auto,
+    .precio-controles .btn-tabla {
+        width: 100%;
+    }
+}
 }
