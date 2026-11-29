@@ -115,7 +115,7 @@ return (
             <div
                 key={r.id}
                 style={{
-                border: '1px solid #444',
+                border: '1px solid #fcfcfc',
                 borderRadius: '8px',
                 padding: '16px',
                 display: 'flex',
