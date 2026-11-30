@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { getAuthHeaders } from '../../utils/authHeaders';
 
 const API_URL =
   import.meta.env.VITE_API_URL || 'https://backend-barberpage.onrender.com/api/v1';
@@ -145,9 +146,7 @@ export default function FormularioReserva({ usuarioActivo }) {
       setEnviando(true);
       const respuesta = await fetch(`${API_URL}/reservas`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: getAuthHeaders(),
         body: JSON.stringify(payloadReserva),
       });
 
@@ -245,14 +244,14 @@ export default function FormularioReserva({ usuarioActivo }) {
         <div className="campo">
           <label htmlFor="fecha">FECHA DE RESERVA</label>
           <input
-          type="date"
-          id="fecha"
-          name="fecha"
-          min={fechaMinima}
-          value={fecha}
-          onChange={(e) => setFecha(e.target.value)}
-          required
-        />
+            type="date"
+            id="fecha"
+            name="fecha"
+            min={fechaMinima}
+            value={fecha}
+            onChange={(e) => setFecha(e.target.value)}
+            required
+          />
         </div>
 
         <div className="campo">

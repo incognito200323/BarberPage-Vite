@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import Text from '../atoms/Text';
+import { getAuthHeaders } from '../../utils/authHeaders';
 
 const API_URL =
 import.meta.env.VITE_API_URL || 'https://backend-barberpage.onrender.com/api/v1';
@@ -12,7 +13,9 @@ const [procesandoId, setProcesandoId] = useState(null);
 const cargarReservas = async () => {
     try {
     setCargando(true);
-    const respuesta = await fetch(`${API_URL}/reservas`);
+    const respuesta = await fetch(`${API_URL}/reservas`, {
+        headers: getAuthHeaders(false),
+    });
     if (respuesta.status === 204) {
         setReservas([]);
         return;
@@ -27,7 +30,7 @@ const cargarReservas = async () => {
     setReservas(lista);
     } catch (error) {
     console.error('Error cargando reservas:', error);
-    } finally {
+    }finally {
     setCargando(false);
     }
 };
@@ -41,7 +44,7 @@ const cambiarEstado = async (id, nuevoEstado) => {
     setProcesandoId(id);
     const respuesta = await fetch(`${API_URL}/reservas/${id}/estado`, {
         method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
+        headers: getAuthHeaders(),
         body: JSON.stringify({ estado: nuevoEstado }),
     });
 
@@ -69,6 +72,7 @@ const eliminarReserva = async (id) => {
     setProcesandoId(id);
     const respuesta = await fetch(`${API_URL}/reservas/${id}`, {
         method: 'DELETE',
+        headers: getAuthHeaders(false),
     });
 
     if (!respuesta.ok) {
@@ -79,7 +83,7 @@ const eliminarReserva = async (id) => {
     setReservas((prev) => prev.filter((r) => r.id !== id));
     } catch (error) {
     alert(`No se pudo eliminar la reserva: ${error.message}`);
-    } finally {
+    }finally {
     setProcesandoId(null);
     }
 };
@@ -88,7 +92,7 @@ return (
     <section className="formulario-seccion seccion-ancha">
     <div className="admin-header-seccion">
         <Text variant="h2">Gestión de Reservas</Text>
-        <button
+    <button
         type="button"
         className="btn-confirmar btn-auto"
         onClick={cargarReservas}

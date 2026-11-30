@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { getAuthHeaders } from '../../utils/authHeaders';
 
 const API_URL =
   import.meta.env.VITE_API_URL || 'https://backend-barberpage.onrender.com/api/v1';
@@ -24,7 +25,7 @@ export default function AdminServicios({ onServicioCreado }) {
       setGuardando(true);
       const respuesta = await fetch(`${API_URL}/servicios`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: getAuthHeaders(),
         body: JSON.stringify({
           nombreServicios: nombre,
           descripcion: descripcion.trim(),

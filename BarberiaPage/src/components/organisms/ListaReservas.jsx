@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import Text from '../atoms/Text';
+import { getAuthHeaders } from '../../utils/authHeaders';
 
 const API_URL =
 import.meta.env.VITE_API_URL || 'https://backend-barberpage.onrender.com/api/v1';
@@ -14,7 +15,9 @@ useEffect(() => {
     const cargarMisReservas = async () => {
     try {
         setCargando(true);
-        const respuesta = await fetch(`${API_URL}/reservas/usuario/${usuarioId}`);
+        const respuesta = await fetch(`${API_URL}/reservas/usuario/${usuarioId}`, {
+        headers: getAuthHeaders(false),
+        });
         if (respuesta.status === 204) {
         setReservas([]);
         return;
@@ -31,7 +34,7 @@ useEffect(() => {
         console.error('Error cargando tus reservas:', error);
     } finally {
         setCargando(false);
-}
+    }
     };
 
     cargarMisReservas();
@@ -46,7 +49,7 @@ const handleCancelar = async (id) => {
     setCancelandoId(id);
     const respuesta = await fetch(`${API_URL}/reservas/${id}/estado`, {
         method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
+        headers: getAuthHeaders(),
         body: JSON.stringify({ estado: 'CANCELADA' }),
     });
 
@@ -55,9 +58,9 @@ const handleCancelar = async (id) => {
         throw new Error(msg || `Error HTTP ${respuesta.status}`);
     }
 
-setReservas((prev) =>
+    setReservas((prev) =>
         prev.map((r) => (r.id === id ? { ...r, estado: 'CANCELADA' } : r))
-);
+    );
     alert('Tu reserva fue cancelada.');
     } catch (error) {
     alert(`No se pudo cancelar la reserva: ${error.message}`);
@@ -103,14 +106,14 @@ return (
                 </Text>
             </div>
 
-        {r.estado !== 'CANCELADA' && (
-            <button
-            type="button"
-            className="btn-tabla btn-tabla-cancelar"
-            disabled={cancelandoId === r.id}
-            onClick={() => handleCancelar(r.id)}
+            {r.estado !== 'CANCELADA' && (
+                <button
+                type="button"
+                className="btn-tabla btn-tabla-cancelar"
+                disabled={cancelandoId === r.id}
+                onClick={() => handleCancelar(r.id)}
                 >
-            {cancelandoId === r.id ? 'Cancelando...' : 'Cancelar reserva'}
+                {cancelandoId === r.id ? 'Cancelando...' : 'Cancelar reserva'}
                 </button>
             )}
             </div>

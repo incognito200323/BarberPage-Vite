@@ -18,12 +18,23 @@ function obtenerUsuarioGuardado() {
   }
 }
 
+function extraerRol(usuario) {
+  if (!usuario) return '';
+  const raw =
+    usuario.rolNombre ||
+    usuario.rol?.nombreRol ||
+    (typeof usuario.rol === 'string' ? usuario.rol : '');
+  return String(raw).toUpperCase();
+}
+
 function App() {
   const [usuarioActivo, setUsuarioActivo] = useState(obtenerUsuarioGuardado);
   const [esAdmin, setEsAdmin] = useState(
-    () => obtenerUsuarioGuardado()?.rolNombre?.toUpperCase() === 'ADMIN'
+    () => extraerRol(obtenerUsuarioGuardado()) === 'ADMIN'
   );
-  const [sesionIniciada, setSesionIniciada] = useState(() => Boolean(obtenerUsuarioGuardado()));
+  const [sesionIniciada, setSesionIniciada] = useState(
+    () => Boolean(obtenerUsuarioGuardado())
+  );
   const navigate = useNavigate();
 
   const handleAutenticacion = (usuarioData, adminManual = false) => {
@@ -31,12 +42,13 @@ function App() {
       localStorage.setItem('usuarioActivo', JSON.stringify(usuarioData));
       setUsuarioActivo(usuarioData);
     }
-    const esRolAdmin = adminManual || usuarioData?.rolNombre?.toUpperCase() === 'ADMIN';
+    const esRolAdmin = adminManual || extraerRol(usuarioData) === 'ADMIN';
     setEsAdmin(esRolAdmin);
     setSesionIniciada(true);
   };
 
   const handleLogout = () => {
+    localStorage.removeItem('token');
     localStorage.removeItem('usuarioActivo');
     setUsuarioActivo(null);
     setEsAdmin(false);

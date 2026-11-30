@@ -13,18 +13,6 @@ export default function FormularioLogin({ setEsAdmin, setSesionIniciada, onAuthS
   const handleLogin = async (e) => {
     e.preventDefault();
 
-    if (usuario === 'admin' && password === '1234') {
-      alert('¡Bienvenido, Administrador!');
-      if (onAuthSuccess) {
-        onAuthSuccess(null, true);
-      } else {
-        setEsAdmin(true);
-        setSesionIniciada(true);
-      }
-      navigate('/admin');
-      return;
-    }
-
     try {
       setEnviando(true);
       const respuesta = await fetch(`${API_URL}/usuarios/login`, {
@@ -41,20 +29,31 @@ export default function FormularioLogin({ setEsAdmin, setSesionIniciada, onAuthS
         throw new Error(mensajeError || 'Correo o contraseña incorrectos');
       }
 
-      const usuarioLogueado = await respuesta.json();
+      const data = await respuesta.json();
+      const token = data.token;
+      const usuarioLogueado = data.usuario || data;
+
+      if (token) {
+        localStorage.setItem('token', token);
+      }
       localStorage.setItem('usuarioActivo', JSON.stringify(usuarioLogueado));
 
+      const rol = (
+        usuarioLogueado.rolNombre ||
+        usuarioLogueado.rol?.nombreRol ||
+        ''
+      ).toUpperCase();
+      const esUsuarioAdmin = rol === 'ADMIN';
+
       if (onAuthSuccess) {
-        onAuthSuccess(usuarioLogueado);
+        onAuthSuccess(usuarioLogueado, esUsuarioAdmin);
       } else {
         setSesionIniciada(true);
-        if (usuarioLogueado.rolNombre?.toUpperCase() === 'ADMIN') {
-          setEsAdmin(true);
-        }
+        setEsAdmin(esUsuarioAdmin);
       }
 
-      alert(`¡Bienvenido, ${usuarioLogueado.nombreCompleto}!`);
-      navigate('/reserva');
+      alert(`¡Bienvenido, ${usuarioLogueado.nombreCompleto || 'Usuario'}!`);
+      navigate(esUsuarioAdmin ? '/admin' : '/reserva');
     } catch (error) {
       console.error('Error al iniciar sesión:', error);
       alert(error.message || 'Credenciales incorrectas.');
@@ -73,7 +72,7 @@ export default function FormularioLogin({ setEsAdmin, setSesionIniciada, onAuthS
 
           <form onSubmit={handleLogin}>
             <div className="login-campo">
-              <label htmlFor="usuario">Correo Electrónico o Usuario</label>
+              <label htmlFor="usuario">Correo Electrónico</label>
               <input
                 type="text"
                 id="usuario"

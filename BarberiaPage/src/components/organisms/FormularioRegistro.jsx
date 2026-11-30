@@ -50,10 +50,30 @@ export default function FormularioRegistro({ setSesionIniciada, onAuthSuccess })
       }
 
       const usuarioCreado = await respuesta.json();
-      localStorage.setItem('usuarioActivo', JSON.stringify(usuarioCreado));
+      let usuarioFinal = usuarioCreado;
+
+      // Login automático para obtener el JWT del usuario recién creado
+      const loginRes = await fetch(`${API_URL}/usuarios/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: email.trim(),
+          contrasena: password,
+        }),
+      });
+
+      if (loginRes.ok) {
+        const loginData = await loginRes.json();
+        if (loginData.token) {
+          localStorage.setItem('token', loginData.token);
+        }
+        usuarioFinal = loginData.usuario || usuarioCreado;
+      }
+
+      localStorage.setItem('usuarioActivo', JSON.stringify(usuarioFinal));
 
       if (onAuthSuccess) {
-        onAuthSuccess(usuarioCreado);
+        onAuthSuccess(usuarioFinal);
       } else if (setSesionIniciada) {
         setSesionIniciada(true);
       }

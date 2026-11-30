@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import Text from '../atoms/Text';
+import { getAuthHeaders } from '../../utils/authHeaders';
 
 const API_URL =
   import.meta.env.VITE_API_URL || 'https://backend-barberpage.onrender.com/api/v1';
@@ -54,7 +55,7 @@ export default function AdminPrecios({ recargarKey = 0 }) {
       setProcesandoId(servicio.id);
       const respuesta = await fetch(`${API_URL}/servicios/${servicio.id}`, {
         method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
+        headers: getAuthHeaders(),
         body: JSON.stringify({
           nombreServicios: servicio.nombreServicio || servicio.nombreServicios,
           descripcion: servicio.descripcion || '',
@@ -90,6 +91,7 @@ export default function AdminPrecios({ recargarKey = 0 }) {
       setProcesandoId(servicio.id);
       const respuesta = await fetch(`${API_URL}/servicios/${servicio.id}`, {
         method: 'DELETE',
+        headers: getAuthHeaders(false),
       });
 
       if (!respuesta.ok) {
